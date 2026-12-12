@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noise2stars"
+version = "1.0.0"
+description = "Self-supervised (Noise2Void) denoising and instance segmentation of astronomical images, with a no-code web app."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Aleksa Radosavčević", email = "aleksaradosavcevic@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["astronomy", "denoising", "noise2void", "self-supervised", "segmentation", "deep-learning", "onnx"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "astropy>=5.3",
+    "photutils>=2.0",
+    "scikit-image>=0.22",
+    "PyWavelets>=1.4",
+    "onnxruntime>=1.17",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "onnx>=1.15"]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=7", "ruff>=0.4", "streamlit>=1.40"]
+
+[project.scripts]
+noise2stars = "noise2stars.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"noise2stars.models" = ["*.onnx"]
+"noise2stars.data" = ["*.npz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

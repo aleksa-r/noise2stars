@@ -1,0 +1,22 @@
+name: noise2stars
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - astropy
+  - photutils
+  - scikit-image
+  - pywavelets
+  - onnxruntime
+  - streamlit
+  - pytest
+  - ruff
+  # for training your own model (CPU build):
+  - pytorch=*=cpu*
+  - onnx
+  - pip
+  - pip:
+      - -e .
