@@ -3,6 +3,7 @@
 [![CI](https://github.com/aleksa-r/noise2stars/actions/workflows/ci.yml/badge.svg)](https://github.com/aleksa-r/noise2stars/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://noise2stars.streamlit.app)
 
 **Remove the grain from astronomical images with a neural network that never saw a clean
 image, then find and measure every star and galaxy.** `noise2stars` trains a U-Net with
@@ -10,6 +11,8 @@ image, then find and measure every star and galaxy.** `noise2stars` trains a U-N
 good fit for astronomy, where noise-free ground truth does not exist. The network ships as
 a 2 MB ONNX file, so denoising needs neither PyTorch nor a GPU. It also comes with an honest
 benchmark against classical filters and a web app for people who don't write code.
+
+**▶ Try it online, no installation: [noise2stars.streamlit.app](https://noise2stars.streamlit.app)**
 
 ![Web app](docs/app_screenshot.png)
 
